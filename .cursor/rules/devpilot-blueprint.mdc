@@ -1,0 +1,40 @@
+---
+description: DevPilot AI master architecture, roadmap, and agent execution rules
+globs: "**/*"
+alwaysApply: true
+---
+
+# DevPilot AI — Agent Rules
+
+Read `PROJECT_BLUEPRINT.md` at repo root for the full roadmap.
+
+## Non-negotiables
+
+- **Search first** — Inspect `apps/api/src/` before creating files.
+- **Clean Architecture** — `domain/` has zero framework imports. Controllers stay thin.
+- **Envelope** — APIs return `StandardAPIResponse[T]`.
+- **Exceptions** — Domain layer raises `DomainException`; never `HTTPException` in services.
+- **UUID + UTC timestamps** on all entities.
+- **After each stage** — Update or create `notes/stepN.md` (what, why, how, commands).
+- **Incremental** — Do not implement future phases until the user approves.
+
+## Current progress (Phase 1)
+
+- **Done:** Stage 1 (monorepo, Docker), Stage 2 (FastAPI health engine), Stage 3 core (Alembic + entities + ORM + migration `001_create_core_entities`).
+- **Stage 3 remaining:** Repository interfaces/implementations, `seed.py`.
+- **Next major stage:** Stage 4 — JWT auth & RBAC.
+
+## Key paths
+
+- ORM models: `apps/api/src/infrastructure/database/models/`
+- Domain entities: `apps/api/src/domain/entities/`
+- Migrations: `apps/api/alembic/versions/`
+- Step notes: `notes/stepN.md`
+
+## When user says "Execute Stage X"
+
+1. Read `PROJECT_BLUEPRINT.md` stage spec.
+2. Grep/read existing code for that area.
+3. Implement only that stage's scope.
+4. Run migrations/tests as applicable.
+5. Write `notes/stepN.md` with implementation checklist and verification steps.
