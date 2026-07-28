@@ -1,3 +1,4 @@
+from typing import Optional
 from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
@@ -9,7 +10,8 @@ router = APIRouter()
 
 class PromptRequestDTO(BaseModel):
     prompt: str
-    context: str = ""
+    context: Optional[str] = ""
+    provider: Optional[str] = None
 
 def get_ai_service() -> AIService:
     return AIService()
@@ -21,6 +23,10 @@ async def generate_code(
     ai_service: AIService = Depends(get_ai_service)
 ):
     return StreamingResponse(
-        ai_service.generate_code_stream(dto.prompt, dto.context),
+        ai_service.generate_code_stream(
+            prompt=dto.prompt,
+            context=dto.context or "",
+            provider=dto.provider
+        ),
         media_type="text/plain"
     )
